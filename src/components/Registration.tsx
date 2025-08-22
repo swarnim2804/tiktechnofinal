@@ -1,0 +1,150 @@
+import { Button } from "@/components/ui/button";
+import { ExternalLink, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import weddingImage from "@/assets/wedding-ceremony.jpg";
+import corporateImage from "@/assets/corporate-event.jpg";
+import djPartyImage from "@/assets/dj-party.jpg";
+import heroImage from "@/assets/hero-event.jpg";
+
+const Registration = () => {
+  const [selectedEventType, setSelectedEventType] = useState("");
+
+  const eventTypes = [
+    {
+      id: "wedding",
+      title: "Weddings",
+      tagline: "Your Dream Wedding Starts Here",
+      description: "Create magical moments that last forever",
+      image: weddingImage,
+      formUrl: "https://forms.google.com/wedding-form", // Replace with actual Google Form URL
+    },
+    {
+      id: "corporate",
+      title: "Corporate Events",
+      tagline: "Professional Excellence Delivered",
+      description: "Impress clients and colleagues alike",
+      image: corporateImage,
+      formUrl: "https://forms.google.com/corporate-form", // Replace with actual Google Form URL
+    },
+    {
+      id: "dj-party",
+      title: "DJ Parties",
+      tagline: "Dance the Night Away",
+      description: "Unforgettable beats and electric atmosphere",
+      image: djPartyImage,
+      formUrl: "https://forms.google.com/party-form", // Replace with actual Google Form URL
+    },
+    {
+      id: "cultural",
+      title: "Cultural Celebrations",
+      tagline: "Honoring Traditions with Style",
+      description: "Authentic experiences with modern flair",
+      image: heroImage,
+      formUrl: "https://forms.google.com/cultural-form", // Replace with actual Google Form URL
+    },
+  ];
+
+  const handleEventTypeSelect = (eventType: string) => {
+    setSelectedEventType(eventType);
+    const selectedEvent = eventTypes.find(event => event.id === eventType);
+    if (selectedEvent) {
+      window.open(selectedEvent.formUrl, '_blank');
+    }
+  };
+
+  return (
+    <section id="registration" className="py-16 bg-muted/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <span className="bg-hero-gradient bg-clip-text text-transparent">
+              Register Your Event
+            </span>
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Choose your event type and complete the quick registration form to get started
+          </p>
+        </div>
+
+        {/* Dropdown Option */}
+        <div className="mb-12 flex justify-center">
+          <div className="relative">
+            <select
+              value={selectedEventType}
+              onChange={(e) => handleEventTypeSelect(e.target.value)}
+              className="appearance-none bg-card border border-border rounded-lg px-6 py-3 pr-10 text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 min-w-[250px]"
+            >
+              <option value="">Select Event Type</option>
+              {eventTypes.map((event) => (
+                <option key={event.id} value={event.id}>
+                  {event.title}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground pointer-events-none" size={20} />
+          </div>
+        </div>
+
+        {/* Event Cards Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {eventTypes.map((event, index) => (
+            <div
+              key={event.id}
+              className="group relative overflow-hidden rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover:shadow-glow transform hover:scale-105"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              {/* Background Image */}
+              <div className="relative h-64 overflow-hidden">
+                <img
+                  src={event.image}
+                  alt={`${event.title} event styling by TikTechno`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent"></div>
+              </div>
+
+              {/* Content */}
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <h3 className="text-xl font-bold mb-2 text-foreground">
+                  {event.title}
+                </h3>
+                <p className="text-sm text-accent font-medium mb-2">
+                  {event.tagline}
+                </p>
+                <p className="text-sm text-muted-foreground mb-4">
+                  {event.description}
+                </p>
+                
+                <Button
+                  variant="glow"
+                  size="sm"
+                  className="w-full opacity-90 group-hover:opacity-100"
+                  onClick={() => window.open(event.formUrl, '_blank')}
+                >
+                  Register Now
+                  <ExternalLink size={16} />
+                </Button>
+              </div>
+
+              {/* Glow Effect */}
+              <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-primary/30 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all duration-500 pointer-events-none"></div>
+            </div>
+          ))}
+        </div>
+
+        {/* Call to Action */}
+        <div className="text-center mt-12">
+          <p className="text-muted-foreground mb-4">
+            Need help choosing the right package for your event?
+          </p>
+          <Button variant="outline" size="lg">
+            Schedule a Consultation
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Registration;
