@@ -16,7 +16,7 @@ const Registration = () => {
       tagline: "Your Dream Wedding Starts Here",
       description: "Create magical moments that last forever",
       image: weddingImage,
-      formUrl: "https://forms.google.com/wedding-form", // Replace with actual Google Form URL
+      formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSflDOzD-8Nha1Ha7aD1x5WoUUJJqYju4ThDLUnu93r7D5fkeQ/viewform?usp=dialog",
     },
     {
       id: "corporate",
@@ -24,7 +24,7 @@ const Registration = () => {
       tagline: "Professional Excellence Delivered",
       description: "Impress clients and colleagues alike",
       image: corporateImage,
-      formUrl: "https://forms.google.com/corporate-form", // Replace with actual Google Form URL
+      formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfX1Ter1gTg4DtECpK873zydLLFZvQDj0dYv5L1HbtNdR0tig/viewform?usp=sharing&ouid=110771291170573337343",
     },
     {
       id: "dj-party",
@@ -32,7 +32,7 @@ const Registration = () => {
       tagline: "Dance the Night Away",
       description: "Unforgettable beats and electric atmosphere",
       image: djPartyImage,
-      formUrl: "https://forms.google.com/party-form", // Replace with actual Google Form URL
+      formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfZs2FEqRNsa5QwyZIAOgEKTnuh4MW3dB748eEGldTZzQbjHw/viewform?usp=header",
     },
     {
       id: "cultural",
@@ -40,7 +40,7 @@ const Registration = () => {
       tagline: "Honoring Traditions with Style",
       description: "Authentic experiences with modern flair",
       image: heroImage,
-      formUrl: "https://forms.google.com/cultural-form", // Replace with actual Google Form URL
+      formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdsSdr7IqCqfl0vQ9IApqLBoh1XUdGcayLZnfpnUsQasV_-JQ/viewform?usp=sharing&ouid=110771291170573337343",
     },
   ];
 
