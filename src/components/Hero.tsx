@@ -3,6 +3,10 @@ import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-event.jpg";
 
 const Hero = () => {
+  const scrollToRegistration = () => {
+    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -33,7 +37,7 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-up">
-            <Button variant="hero" size="lg" className="text-lg">
+            <Button variant="hero" size="lg" className="text-lg" onClick={scrollToRegistration}>
               Book Your Event
               <ArrowRight className="ml-2" size={20} />
             </Button>

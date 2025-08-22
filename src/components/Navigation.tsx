@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const scrollToRegistration = () => {
+    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const navItems = [
     { name: "Home", href: "#home" },
     { name: "Services", href: "#services" },
@@ -42,7 +46,7 @@ const Navigation = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button variant="hero" size="sm">
+            <Button variant="hero" size="sm" onClick={scrollToRegistration}>
               Book Now
             </Button>
           </div>
@@ -74,7 +78,7 @@ const Navigation = () => {
                 </a>
               ))}
               <div className="px-3 py-2">
-                <Button variant="hero" size="sm" className="w-full">
+                <Button variant="hero" size="sm" className="w-full" onClick={() => { setIsOpen(false); scrollToRegistration(); }}>
                   Book Now
                 </Button>
               </div>
