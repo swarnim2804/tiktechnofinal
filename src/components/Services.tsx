@@ -75,7 +75,7 @@ const Services = () => {
               </CardHeader>
               
               <CardContent>
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-2">
                   {service.features.map((feature) => (
                     <li key={feature} className="flex items-center text-sm text-muted-foreground">
                       <Sparkles className="w-4 h-4 text-accent mr-2 flex-shrink-0" />
@@ -83,9 +83,6 @@ const Services = () => {
                     </li>
                   ))}
                 </ul>
-                <Button variant="glow" className="w-full">
-                  Learn More
-                </Button>
               </CardContent>
             </Card>
           ))}
