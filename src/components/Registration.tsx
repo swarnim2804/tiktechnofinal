@@ -5,9 +5,12 @@ import weddingImage from "@/assets/wedding-ceremony.jpg";
 import corporateImage from "@/assets/corporate-event.jpg";
 import djPartyImage from "@/assets/dj-party.jpg";
 import heroImage from "@/assets/hero-event.jpg";
+import RegistrationForm from "./RegistrationForm";
 
 const Registration = () => {
   const [selectedEventType, setSelectedEventType] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [currentEvent, setCurrentEvent] = useState<{id: string, title: string} | null>(null);
 
   const eventTypes = [
     {
@@ -48,8 +51,20 @@ const Registration = () => {
     setSelectedEventType(eventType);
     const selectedEvent = eventTypes.find(event => event.id === eventType);
     if (selectedEvent) {
-      window.open(selectedEvent.formUrl, '_blank');
+      setCurrentEvent({ id: selectedEvent.id, title: selectedEvent.title });
+      setShowForm(true);
     }
+  };
+
+  const handleCardClick = (event: typeof eventTypes[0]) => {
+    setCurrentEvent({ id: event.id, title: event.title });
+    setShowForm(true);
+  };
+
+  const handleCloseForm = () => {
+    setShowForm(false);
+    setCurrentEvent(null);
+    setSelectedEventType("");
   };
 
   return (
@@ -120,7 +135,7 @@ const Registration = () => {
                   variant="glow"
                   size="sm"
                   className="w-full opacity-90 group-hover:opacity-100"
-                  onClick={() => window.open(event.formUrl, '_blank')}
+                  onClick={() => handleCardClick(event)}
                 >
                   Register Now
                   <ExternalLink size={16} />
@@ -143,6 +158,15 @@ const Registration = () => {
           </Button>
         </div>
       </div>
+
+      {/* Registration Form Modal */}
+      {showForm && currentEvent && (
+        <RegistrationForm 
+          eventType={currentEvent.id}
+          eventTitle={currentEvent.title}
+          onClose={handleCloseForm}
+        />
+      )}
     </section>
   );
 };
