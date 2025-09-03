@@ -21,29 +21,39 @@ const Footer = () => {
   ];
 
   const services = [
-    "Wedding Planning",
-    "Corporate Events",
-    "DJ Parties",
-    "Cultural Celebrations",
-    "Event Décor",
-    "Lighting Design"
+    "AI-Powered Event Planning",
+    "Smart Venue Management",
+    "Digital Event Solutions",
+    "Audio-Visual Technology",
+    "LED & Intelligent Lighting",
+    "Interactive Entertainment Systems"
+  ];
+
+  const businessInfo = [
+    "Event Technology Consulting",
+    "Custom Event Apps",
+    "Live Streaming Services",
+    "Digital Check-in Systems",
+    "Social Media Integration",
+    "Event Analytics & Reporting"
   ];
 
   return (
     <footer className="bg-card border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
-          <div className="space-y-6">
+          <div className="space-y-6 lg:col-span-2">
             <div>
               <span className="text-3xl font-bold bg-purple-gradient bg-clip-text text-transparent">
                 TikTechno
               </span>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Crafting unforgettable events with creative décor, stunning lighting, 
-              and personalized experiences that leave lasting impressions.
+              Think Events. Build Experiences. Grow Memories. From AI-powered event planning 
+              to immersive digital experiences, we deliver intelligent solutions that help 
+              you create unforgettable moments in a technology-first world.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
@@ -62,15 +72,15 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigation */}
           <div className="space-y-6">
-            <h3 className="text-lg font-semibold text-foreground">Quick Links</h3>
+            <h3 className="text-lg font-semibold text-foreground">Navigation</h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-accent transition-colors"
+                    className="text-muted-foreground hover:text-accent transition-colors text-sm"
                   >
                     {link.name}
                   </a>
@@ -79,13 +89,13 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Event Tech */}
           <div className="space-y-6">
-            <h3 className="text-lg font-semibold text-foreground">Our Services</h3>
+            <h3 className="text-lg font-semibold text-foreground">Event Tech</h3>
             <ul className="space-y-3">
               {services.map((service) => (
                 <li key={service}>
-                  <span className="text-muted-foreground">
+                  <span className="text-muted-foreground text-sm">
                     {service}
                   </span>
                 </li>
@@ -93,32 +103,68 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Business Solutions */}
           <div className="space-y-6">
-            <h3 className="text-lg font-semibold text-foreground">Get in Touch</h3>
+            <h3 className="text-lg font-semibold text-foreground">Solutions</h3>
+            <ul className="space-y-3">
+              {businessInfo.slice(0, 4).map((info) => (
+                <li key={info}>
+                  <span className="text-muted-foreground text-sm">
+                    {info}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Contact Section */}
+        <div className="py-12 border-t border-border/50">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <div className="flex items-center space-x-3">
-                <MapPin className="w-5 h-5 text-accent flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  Downtown Event District
-                </span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone className="w-5 h-5 text-accent flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  +1 (555) 123-4567
-                </span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="w-5 h-5 text-accent flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  info@tiktechno.com
-                </span>
+              <h3 className="text-lg font-semibold text-foreground">Contact Info</h3>
+              <div className="space-y-3">
+                <div className="flex items-center space-x-3">
+                  <MapPin className="w-5 h-5 text-accent flex-shrink-0" />
+                  <span className="text-muted-foreground text-sm">
+                    1234 Tech Avenue, Innovation District, NY 10001
+                  </span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Phone className="w-5 h-5 text-accent flex-shrink-0" />
+                  <span className="text-muted-foreground text-sm">
+                    +1 (555) 234-5678
+                  </span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Mail className="w-5 h-5 text-accent flex-shrink-0" />
+                  <span className="text-muted-foreground text-sm">
+                    hello@tiktechno.com
+                  </span>
+                </div>
               </div>
             </div>
-            <Button variant="hero" className="w-full">
-              Book Consultation
-            </Button>
+            
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold text-foreground">Business Hours</h3>
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <div>Monday - Friday: 9:00 AM - 7:00 PM</div>
+                <div>Saturday: 10:00 AM - 6:00 PM</div>
+                <div>Sunday: By Appointment</div>
+                <div className="text-accent font-medium">24/7 Event Support Available</div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold text-foreground">Get Started</h3>
+              <Button variant="hero" className="w-full">
+                Schedule Free Consultation
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                Ready to transform your event with cutting-edge technology? 
+                Let's discuss your vision.
+              </p>
+            </div>
           </div>
         </div>
 
