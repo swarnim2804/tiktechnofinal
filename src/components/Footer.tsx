@@ -120,27 +120,52 @@ const Footer = () => {
 
         {/* Contact Section */}
         <div className="py-12 border-t border-border/50">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">Contact Info</h3>
+              <h3 className="text-lg font-semibold text-foreground">Contact Us</h3>
               <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <MapPin className="w-5 h-5 text-accent flex-shrink-0" />
+                <div className="flex items-start space-x-3">
+                  <Mail className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                   <span className="text-muted-foreground text-sm">
-                    1234 Tech Avenue, Innovation District, NY 10001
+                    info@technoidusa.com
                   </span>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <Phone className="w-5 h-5 text-accent flex-shrink-0" />
-                  <span className="text-muted-foreground text-sm">
-                    +1 (555) 234-5678
-                  </span>
+                <div className="flex items-start space-x-3">
+                  <Phone className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                  <div className="text-muted-foreground text-sm">
+                    <div>USA: +1 (929) 496-9494</div>
+                    <div>India: +91 93432-56764</div>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <Mail className="w-5 h-5 text-accent flex-shrink-0" />
-                  <span className="text-muted-foreground text-sm">
-                    hello@tiktechno.com
-                  </span>
+              </div>
+            </div>
+            
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold text-foreground">Our Address</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                  <div className="text-muted-foreground text-sm">
+                    <div className="font-medium text-foreground">Head Office</div>
+                    <div>611 South DuPont Highway, Suite 102</div>
+                    <div>Dover, DE 19901</div>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                  <div className="text-muted-foreground text-sm">
+                    <div className="font-medium text-foreground">Corporate Office</div>
+                    <div>Suite N-220, 225 Old New Brunswick Rd</div>
+                    <div>Piscataway, NJ 08854</div>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                  <div className="text-muted-foreground text-sm">
+                    <div className="font-medium text-foreground">India Office</div>
+                    <div>1000, Sudama Nagar</div>
+                    <div>Indore 452009</div>
+                  </div>
                 </div>
               </div>
             </div>
