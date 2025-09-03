@@ -186,7 +186,7 @@ const RegistrationForm = ({ eventType, eventTitle, onClose }: RegistrationFormPr
                   <Input
                     id="phone"
                     {...register("phone")}
-                    placeholder="+91 98765 43210"
+                    placeholder="123-456-7890"
                     className="border-border focus:border-primary"
                   />
                   {errors.phone && (

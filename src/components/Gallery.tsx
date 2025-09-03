@@ -132,12 +132,6 @@ const Gallery = () => {
           ))}
         </div>
 
-        {/* View More Button */}
-        <div className="text-center mt-12">
-          <Button variant="outline" size="lg">
-            View Complete Portfolio
-          </Button>
-        </div>
 
         {/* Modal */}
         <Dialog open={selectedImage !== null} onOpenChange={closeModal}>

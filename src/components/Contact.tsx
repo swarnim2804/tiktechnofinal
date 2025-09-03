@@ -39,7 +39,7 @@ const Contact = () => {
     });
   };
 
-  const whatsappNumber = "+1234567890"; // Replace with actual WhatsApp number
+  const whatsappNumber = "123-456-7890"; // Replace with actual WhatsApp number
   const whatsappMessage = "Hi! I'm interested in planning an event with TikTechno.";
 
   return (
@@ -66,7 +66,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Phone</h3>
-                    <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                    <p className="text-muted-foreground">123-456-7890</p>
                   </div>
                 </div>
               </CardContent>
@@ -80,7 +80,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Email</h3>
-                    <p className="text-muted-foreground">info@tiktechno.com</p>
+                    <p className="text-muted-foreground">example@email.com</p>
                   </div>
                 </div>
               </CardContent>
@@ -154,7 +154,7 @@ const Contact = () => {
                         type="tel"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        placeholder="+1 (555) 123-4567"
+                        placeholder="123-456-7890"
                       />
                     </div>
                     <div className="space-y-2">
