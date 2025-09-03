@@ -1,79 +1,60 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import heroImage from "@/assets/hero-event.jpg";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// Import all your images from src/assets/
 import corporateImage from "@/assets/corporate-event.jpg";
-import partyImage from "@/assets/dj-party.jpg";
+import cul4 from "@/assets/cul_4.jpg";
+import cul5 from "@/assets/cul_5.jpg";
+import custom16 from "@/assets/custom-16.jpg";
+import custom2 from "@/assets/custom-2.jpg";
+import custom7 from "@/assets/custom-7.jpg";
+import djParty from "@/assets/dj-party.jpg";
+import dj4 from "@/assets/dj4.jpg";
+import dj8 from "@/assets/dj8.jpg";
+import dsc0928 from "@/assets/DSC_0928.jpg";
+import emerArt1 from "@/assets/emerart-1.jpg";
+import har7457 from "@/assets/HAR_7457.jpg";
+import har7459 from "@/assets/HAR_7459.jpg";
+import har7506 from "@/assets/HAR_7506.jpg";
+import har7507 from "@/assets/HAR_7507.jpg";
+import heroImage from "@/assets/hero-event.jpg";
+import img6530 from "@/assets/IMG_6530.jpg";
+import screenshot1 from "@/assets/screenshot1.jpg";
+import screenshot2 from "@/assets/screenshot2.jpg";
 import weddingImage from "@/assets/wedding-ceremony.jpg";
 
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   const galleryItems = [
-    {
-      id: 1,
-      src: heroImage,
-      alt: "Elegant wedding reception with crystal chandeliers",
-      category: "Wedding",
-      type: "image"
-    },
-    {
-      id: 2,
-      src: corporateImage,
-      alt: "Professional corporate event setup",
-      category: "Corporate",
-      type: "image"
-    },
-    {
-      id: 3,
-      src: partyImage,
-      alt: "Vibrant DJ party with colorful lighting",
-      category: "Party",
-      type: "image"
-    },
-    {
-      id: 4,
-      src: weddingImage,
-      alt: "Beautiful wedding ceremony decoration",
-      category: "Wedding",
-      type: "image"
-    },
-    {
-      id: 5,
-      src: heroImage,
-      alt: "Luxury event hall transformation",
-      category: "Corporate",
-      type: "image"
-    },
-    {
-      id: 6,
-      src: corporateImage,
-      alt: "Conference stage with professional lighting",
-      category: "Corporate",
-      type: "image"
-    }
+    { src: weddingImage, alt: "Wedding Ceremony", category: "Wedding" },
+    { src: corporateImage, alt: "Corporate Event", category: "Corporate" },
+    { src: djParty, alt: "DJ Party", category: "Party" },
+    { src: heroImage, alt: "Cultural Celebration", category: "Cultural" },
+    { src: cul4, alt: "Culinary Event 4", category: "Food" },
+    { src: cul5, alt: "Culinary Event 5", category: "Food" },
+    { src: custom16, alt: "Custom Decoration 16", category: "Custom" },
+    { src: custom2, alt: "Custom Decoration 2", category: "Custom" },
+    { src: custom7, alt: "Custom Decoration 7", category: "Custom" },
+    { src: dj4, alt: "DJ Setup 4", category: "Music" },
+    { src: dj8, alt: "DJ Setup 8", category: "Music" },
+    { src: dsc0928, alt: "Event Photo DSC_0928", category: "Photography" },
+    { src: emerArt1, alt: "EmerArt Installation", category: "Art" },
+    { src: har7457, alt: "Corporate Event HAR_7457", category: "Corporate" },
+    { src: har7459, alt: "Corporate Event HAR_7459", category: "Corporate" },
+    { src: har7506, alt: "Corporate Event HAR_7506", category: "Corporate" },
+    { src: har7507, alt: "Corporate Event HAR_7507", category: "Corporate" },
+    { src: img6530, alt: "IMG 6530 Event", category: "Photography" },
+    { src: screenshot1, alt: "Website Screenshot 1", category: "Design" },
+    { src: screenshot2, alt: "Website Screenshot 2", category: "Design" },
   ];
 
-  const openModal = (index: number) => {
-    setSelectedImage(index);
-  };
-
-  const closeModal = () => {
-    setSelectedImage(null);
-  };
-
-  const nextImage = () => {
-    if (selectedImage !== null) {
-      setSelectedImage((selectedImage + 1) % galleryItems.length);
-    }
-  };
-
-  const prevImage = () => {
-    if (selectedImage !== null) {
-      setSelectedImage(selectedImage === 0 ? galleryItems.length - 1 : selectedImage - 1);
-    }
-  };
+  const openModal = (index: number) => setSelectedImage(index);
+  const closeModal = () => setSelectedImage(null);
+  const nextImage = () => selectedImage !== null && setSelectedImage((selectedImage + 1) % galleryItems.length);
+  const prevImage = () => selectedImage !== null && setSelectedImage(selectedImage === 0 ? galleryItems.length - 1 : selectedImage - 1);
 
   return (
     <section id="gallery" className="py-20">
@@ -83,18 +64,15 @@ const Gallery = () => {
             Event <span className="bg-gold-gradient bg-clip-text text-transparent">Gallery</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Explore our portfolio of stunning events and see how we transform ordinary 
-            spaces into extraordinary experiences.
+            Explore our portfolio of stunning events and see how we transform ordinary spaces into extraordinary experiences.
           </p>
         </div>
 
-        {/* Gallery Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {galleryItems.map((item, index) => (
             <div
-              key={item.id}
-              className="group relative overflow-hidden rounded-lg cursor-pointer animate-scale-in"
-              style={{ animationDelay: `${index * 100}ms` }}
+              key={index}
+              className="group relative overflow-hidden rounded-lg cursor-pointer"
               onClick={() => openModal(index)}
             >
               <div className="aspect-square relative">
@@ -103,45 +81,20 @@ const Gallery = () => {
                   alt={item.alt}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                
-                {/* Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                
-                {/* Category Tag */}
                 <div className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">
                   {item.category}
-                </div>
-                
-                {/* Play Button for Videos */}
-                {item.type === "video" && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="bg-primary/80 rounded-full p-4 group-hover:scale-110 transition-transform">
-                      <Play className="w-8 h-8 text-primary-foreground" />
-                    </div>
-                  </div>
-                )}
-
-                {/* Hover Content */}
-                <div className="absolute bottom-4 left-4 right-4 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300 opacity-0 group-hover:opacity-100">
-                  <p className="text-foreground text-sm font-medium">
-                    {item.alt}
-                  </p>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-
-        {/* Modal */}
         <Dialog open={selectedImage !== null} onOpenChange={closeModal}>
           <DialogContent className="max-w-4xl max-h-[90vh] p-0">
             <DialogHeader className="p-6 pb-0">
-              <DialogTitle>
-                {selectedImage !== null && galleryItems[selectedImage]?.category} Event
-              </DialogTitle>
+              <DialogTitle>{selectedImage !== null && galleryItems[selectedImage].category} Event</DialogTitle>
             </DialogHeader>
-            
             {selectedImage !== null && (
               <div className="relative">
                 <img
@@ -149,8 +102,6 @@ const Gallery = () => {
                   alt={galleryItems[selectedImage].alt}
                   className="w-full h-auto max-h-[70vh] object-contain"
                 />
-                
-                {/* Navigation Buttons */}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -159,7 +110,6 @@ const Gallery = () => {
                 >
                   <ChevronLeft size={24} />
                 </Button>
-                
                 <Button
                   variant="ghost"
                   size="icon"

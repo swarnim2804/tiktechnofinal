@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -16,6 +16,7 @@ const Contact = () => {
     eventType: "",
     message: ""
   });
+  const [selectedRegion, setSelectedRegion] = useState<"USA" | "India">("USA");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,8 +40,17 @@ const Contact = () => {
     });
   };
 
-  const whatsappNumber = "123-456-7890"; // Replace with actual WhatsApp number
+  const whatsappNumbers = {
+    USA: "19294969494",
+    India: "919343256764"
+  };
+
   const whatsappMessage = "Hi! I'm interested in planning an event with TikTechno.";
+
+  const openWhatsAppChat = () => {
+    const number = whatsappNumbers[selectedRegion];
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(whatsappMessage)}`, "_blank");
+  };
 
   return (
     <section id="contact" className="py-20 bg-secondary/30">
@@ -56,55 +66,21 @@ const Contact = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Contact Information */}
-          <div className="space-y-6">
-            <Card className="hover:shadow-glow transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-purple-gradient rounded-full">
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Phone</h3>
-                    <p className="text-muted-foreground">123-456-7890</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          {/* WhatsApp Chat Dropdown */}
+          <div className="flex flex-col space-y-4 lg:col-span-1">
+            <select
+              className="px-4 py-2 border rounded-md text-foreground bg-background"
+              value={selectedRegion}
+              onChange={(e) => setSelectedRegion(e.target.value as "USA" | "India")}
+            >
+              <option value="USA">USA +1 (929) 496-9494</option>
+              <option value="India">India +91 93432-56764</option>
+            </select>
 
-            <Card className="hover:shadow-glow transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-purple-gradient rounded-full">
-                    <Mail className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Email</h3>
-                    <p className="text-muted-foreground">example@email.com</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="hover:shadow-glow transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-purple-gradient rounded-full">
-                    <MapPin className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Location</h3>
-                    <p className="text-muted-foreground">Downtown Event District</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* WhatsApp Button */}
-            <Button 
-              variant="hero" 
+            <Button
+              variant="hero"
               className="w-full"
-              onClick={() => window.open(`https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`, '_blank')}
+              onClick={openWhatsAppChat}
             >
               <MessageCircle className="mr-2" size={20} />
               Chat on WhatsApp
