@@ -7,6 +7,20 @@ import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
+
+// ===== Google Form config (Contact) =====
+const GOOGLE_FORM_ID = "1FAIpQLSf_1AlWKfn60UmoEBHLoortTKrmzwek079tWpjZPYRSRvXAWw";
+
+const CONTACT_ENTRY_IDS = {
+  source: "583306411",          // "Contact" or "Registration"
+  eventType: "937126066",
+  fullName: "384454838",
+  email: "531447686",
+  phone: "57537300",
+  message: "176199803",
+};
+
+
 const Contact = () => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -20,17 +34,35 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours to discuss your event.",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      eventType: "",
-      message: ""
-    });
+
+    const formAction = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
+    const body = new FormData();
+
+    body.append(`entry.${CONTACT_ENTRY_IDS.source}`, "Contact");
+    body.append(`entry.${CONTACT_ENTRY_IDS.fullName}`, formData.name);
+    body.append(`entry.${CONTACT_ENTRY_IDS.email}`, formData.email);
+    body.append(`entry.${CONTACT_ENTRY_IDS.eventType}`, formData.eventType);
+    body.append(`entry.${CONTACT_ENTRY_IDS.message}`, formData.message);
+
+    if (formData.phone) {
+      body.append(`entry.${CONTACT_ENTRY_IDS.phone}`, formData.phone);
+    }
+
+    fetch(formAction, { method: "POST", mode: "no-cors", body })
+      .then(() => {
+        toast({
+          title: "Message Sent!",
+          description: "We'll get back to you within 24 hours to discuss your event.",
+        });
+        setFormData({ name: "", email: "", phone: "", eventType: "", message: "" });
+      })
+      .catch(() => {
+        toast({
+          title: "Error",
+          description: "Something went wrong. Please try again.",
+          variant: "destructive",
+        });
+      });
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -60,7 +92,7 @@ const Contact = () => {
             Let's Create Your <span className="bg-gold-gradient bg-clip-text text-transparent">Perfect Event</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to bring your vision to life? Get in touch with us and let's start 
+            Ready to bring your vision to life? Get in touch with us and let's start
             planning an unforgettable experience together.
           </p>
         </div>

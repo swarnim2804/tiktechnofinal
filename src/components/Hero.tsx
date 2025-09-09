@@ -7,6 +7,10 @@ const Hero = () => {
     document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const scrollToGallery = () => {
+    document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -29,10 +33,10 @@ const Hero = () => {
             </span>
             <span className="block text-foreground">Events</span>
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl leading-relaxed animate-fade-up">
-            From dream weddings to corporate galas, we bring your vision to life with 
-            creative décor, stunning lighting, and personalized experiences that leave 
+            From dream weddings to corporate galas, we bring your vision to life with
+            creative décor, stunning lighting, and personalized experiences that leave
             lasting impressions.
           </p>
 
@@ -41,7 +45,7 @@ const Hero = () => {
               Book Your Event
               <ArrowRight className="ml-2" size={20} />
             </Button>
-            <Button variant="outline" size="lg" className="text-lg">
+            <Button variant="outline" size="lg" className="text-lg" onClick={scrollToGallery}>
               View Our Work
             </Button>
           </div>

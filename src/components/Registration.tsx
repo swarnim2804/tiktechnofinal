@@ -10,7 +10,11 @@ import RegistrationForm from "./RegistrationForm";
 const Registration = () => {
   const [selectedEventType, setSelectedEventType] = useState("");
   const [showForm, setShowForm] = useState(false);
-  const [currentEvent, setCurrentEvent] = useState<{id: string, title: string} | null>(null);
+  const [currentEvent, setCurrentEvent] = useState<{ id: string, title: string } | null>(null);
+
+  const scrollToRegistration = () => {
+    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const eventTypes = [
     {
@@ -130,7 +134,7 @@ const Registration = () => {
                 <p className="text-sm text-muted-foreground mb-4">
                   {event.description}
                 </p>
-                
+
                 <Button
                   variant="glow"
                   size="sm"
@@ -153,7 +157,7 @@ const Registration = () => {
           <p className="text-muted-foreground mb-4">
             Need help choosing the right package for your event?
           </p>
-          <Button variant="outline" size="lg">
+          <Button variant="outline" size="lg" onClick={scrollToRegistration}>
             Schedule a Consultation
           </Button>
         </div>
@@ -161,7 +165,7 @@ const Registration = () => {
 
       {/* Registration Form Modal */}
       {showForm && currentEvent && (
-        <RegistrationForm 
+        <RegistrationForm
           eventType={currentEvent.id}
           eventTitle={currentEvent.title}
           onClose={handleCloseForm}

@@ -10,6 +10,29 @@ import { z } from "zod";
 import { Calendar, Clock, Users, MapPin, Phone, Mail, User, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+
+// ===== Google Form config (Registration) =====
+const GOOGLE_FORM_ID = "1FAIpQLSf_1AlWKfn60UmoEBHLoortTKrmzwek079tWpjZPYRSRvXAWw";
+
+const ENTRY_IDS = {
+  source: "583306411",        // "Contact" or "Registration"
+  eventType: "937126066",
+
+  firstName: "2028767834",
+  lastName: "1813868822",
+  email: "531447686",
+  phone: "57537300",
+
+  eventDate: "940187516",
+  eventTime: "737883268",
+  guestCount: "1679013550",
+  venue: "313194379",
+  budget: "1380161352",
+
+  specialRequests: "176199803",
+};
+
+
 const registrationSchema = z.object({
   firstName: z.string().min(2, "First name must be at least 2 characters"),
   lastName: z.string().min(2, "Last name must be at least 2 characters"),
@@ -48,7 +71,7 @@ const RegistrationForm = ({ eventType, eventTitle, onClose }: RegistrationFormPr
       case 'wedding':
         return [
           '₹50,000 - ₹1,00,000',
-          '₹1,00,000 - ₹2,50,000', 
+          '₹1,00,000 - ₹2,50,000',
           '₹2,50,000 - ₹5,00,000',
           '₹5,00,000 - ₹10,00,000',
           '₹10,00,000+'
@@ -84,9 +107,34 @@ const RegistrationForm = ({ eventType, eventTitle, onClose }: RegistrationFormPr
 
   const onSubmit = async (data: RegistrationFormData) => {
     try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      const formAction = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
+      const body = new FormData();
+
+      // identify the source + event type
+      body.append(`entry.${ENTRY_IDS.source}`, "Registration");
+      body.append(`entry.${ENTRY_IDS.eventType}`, eventTitle);
+
+      // personal info
+      if (data.firstName) body.append(`entry.${ENTRY_IDS.firstName}`, data.firstName);
+      if (data.lastName) body.append(`entry.${ENTRY_IDS.lastName}`, data.lastName);
+      if (data.email) body.append(`entry.${ENTRY_IDS.email}`, data.email);
+      if (data.phone) body.append(`entry.${ENTRY_IDS.phone}`, data.phone);
+
+      // event details
+      if (data.eventDate) body.append(`entry.${ENTRY_IDS.eventDate}`, data.eventDate);
+      if (data.eventTime) body.append(`entry.${ENTRY_IDS.eventTime}`, data.eventTime);
+      if (data.guestCount) body.append(`entry.${ENTRY_IDS.guestCount}`, data.guestCount);
+      if (data.venue) body.append(`entry.${ENTRY_IDS.venue}`, data.venue);
+      if (data.budget) body.append(`entry.${ENTRY_IDS.budget}`, data.budget);
+
+      // special requests
+      if (data.specialRequests) {
+        body.append(`entry.${ENTRY_IDS.specialRequests}`, data.specialRequests);
+      }
+
+      // submit to Google Forms (no-cors to avoid CORS errors; response is opaque)
+      await fetch(formAction, { method: "POST", mode: "no-cors", body });
+
       toast({
         title: "Registration Successful!",
         description: "We'll contact you within 24 hours to discuss your event details.",
@@ -102,6 +150,7 @@ const RegistrationForm = ({ eventType, eventTitle, onClose }: RegistrationFormPr
       });
     }
   };
+
 
   return (
     <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -131,7 +180,7 @@ const RegistrationForm = ({ eventType, eventTitle, onClose }: RegistrationFormPr
                 <User size={20} className="text-primary" />
                 Personal Information
               </h3>
-              
+
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>

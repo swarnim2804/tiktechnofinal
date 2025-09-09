@@ -5,6 +5,10 @@ import { Facebook, Instagram, Twitter, Youtube, MapPin, Phone, Mail } from "luci
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const scrollToRegistration = () => {
+    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const socialLinks = [
     { icon: Facebook, href: "#", label: "Facebook" },
     { icon: Instagram, href: "#", label: "Instagram" },
@@ -51,8 +55,8 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Think Events. Build Experiences. Grow Memories. From AI-powered event planning 
-              to immersive digital experiences, we deliver intelligent solutions that help 
+              Think Events. Build Experiences. Grow Memories. From AI-powered event planning
+              to immersive digital experiences, we deliver intelligent solutions that help
               you create unforgettable moments in a technology-first world.
             </p>
             <div className="flex space-x-4">
@@ -139,7 +143,7 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-foreground">Our Address</h3>
               <div className="space-y-4">
@@ -169,7 +173,7 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-foreground">Business Hours</h3>
               <div className="space-y-2 text-sm text-muted-foreground">
@@ -182,11 +186,11 @@ const Footer = () => {
 
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-foreground">Get Started</h3>
-              <Button variant="hero" className="w-full">
+              <Button variant="hero" className="w-full" onClick={scrollToRegistration}>
                 Schedule Free Consultation
               </Button>
               <p className="text-xs text-muted-foreground">
-                Ready to transform your event with cutting-edge technology? 
+                Ready to transform your event with cutting-edge technology?
                 Let's discuss your vision.
               </p>
             </div>
